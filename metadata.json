@@ -1,0 +1,8 @@
+{
+  "name": "真实与谎言 — 数字艺术档案与神经网络展览",
+  "description": "受 TELEPHONE 启发的多媒介实验数字艺术展览，探讨档案虚构、身份表演与深度伪造如何建构现实。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

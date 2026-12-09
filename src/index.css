@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Noto Serif SC", "Archivo", ui-serif, Georgia, serif;
+  --font-sans: "Noto Sans SC", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-sc: "Noto Serif SC", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0C0C0E;
+    color: #F2EFE9;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: var(--star-min, 0.18);
+    transform: scale(0.88);
+  }
+  45% {
+    opacity: var(--star-max, 0.92);
+    transform: scale(1.08);
+  }
+  70% {
+    opacity: calc(var(--star-max, 0.92) * 0.62);
+    transform: scale(0.96);
+  }
+}
+
+@keyframes starHaloPulse {
+  0%, 100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starTwinkle var(--star-dur, 4.5s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+.star-halo-pulse {
+  animation: starHaloPulse var(--star-dur, 5.5s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-twinkle,
+  .star-halo-pulse {
+    animation: none;
+  }
+}
+
